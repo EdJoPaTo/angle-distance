@@ -3,60 +3,46 @@
 	"version": "2.0.0",
 	"description": "Calculates the difference between two angles",
 	"keywords": [
-		"arc",
 		"angle",
 		"angular",
+		"arc",
 		"degree",
-		"radian",
+		"difference",
 		"distance",
-		"difference"
+		"radian"
 	],
 	"license": "MIT",
-	"repository": {
-		"type": "git",
-		"url": "git+https://github.com/EdJoPaTo/angle-distance.git"
-	},
 	"author": {
 		"name": "EdJoPaTo",
 		"email": "angle-distance-npm-package@edjopato.de",
 		"url": "https://edjopato.de"
 	},
-	"scripts": {
-		"build": "rm -rf ./dist && tsc",
-		"prepack": "npm run build",
-		"test": "tsc --sourceMap && xo && c8 --all node --test --enable-source-maps"
-	},
-	"type": "module",
-	"engines": {
-		"node": ">=12"
-	},
-	"devDependencies": {
-		"@types/node": "^18.19.3",
-		"c8": "^12.0.0",
-		"typescript": "^6.0.2",
-		"xo": "^1.2.2"
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/EdJoPaTo/angle-distance.git"
 	},
 	"files": [
 		"dist",
 		"!*.test.*",
 		"!test.*"
 	],
+	"type": "module",
 	"main": "./dist/index.js",
 	"types": "./dist/index.d.ts",
-	"xo": [
-		{
-			"rules": {
-				"@typescript-eslint/prefer-readonly-parameter-types": "error"
-			}
-		},
-		{
-			"files": [
-				"**/*.test.*",
-				"**/test.*"
-			],
-			"rules": {
-				"@typescript-eslint/prefer-readonly-parameter-types": "off"
-			}
-		}
-	]
+	"scripts": {
+		"build": "rm -rf ./dist && tsc",
+		"prepack": "npm run build",
+		"test": "tsc --sourceMap && oxlint && oxfmt --check && c8 --all node --test --enable-source-maps"
+	},
+	"devDependencies": {
+		"@types/node": "^18.19.3",
+		"c8": "^12.0.0",
+		"oxfmt": "^0.83.0",
+		"oxlint": "^1.98.0",
+		"oxlint-tsgolint": "^7.0.2009",
+		"typescript": "^7.0.2"
+	},
+	"engines": {
+		"node": ">=12"
+	}
 }
